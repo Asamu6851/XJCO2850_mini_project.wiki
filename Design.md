@@ -1,4 +1,4 @@
-# Design
+﻿# Design
 
 ## Architecture
 
@@ -70,12 +70,15 @@ PENDING --approve--> APPROVED --cancel--> CANCELLED
 
 ## Login and roles
 
-- `POST /login` looks up the student number and stores `UserSession(userId)` in a signed
-  cookie (`club_session`, 7 days, httpOnly).
+- `POST /login` takes a student number and a password, checks the SHA-256 hash from
+  `users.csv`, then stores `UserSession(userId)` in a cookie (`club_session`, 7 days,
+  httpOnly).
+- `UserStore` keeps the hashes in a private map, so the `User` model (and every API
+  response) never carries them.
 - Pages read the session and look the user up in the CSV on every request.
 - The JSON API still accepts `X-User-Id` so the tests and curl work without cookies.
-- Role decides the nav: organiser sees "New activity", teacher sees "Review", students see
-  "My sign-ups".
+- Role decides the nav: organiser sees "My activities" and "New activity", teacher sees
+  "Review", students see "My sign-ups".
 
 ## QR flow
 

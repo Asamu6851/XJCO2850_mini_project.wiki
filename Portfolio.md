@@ -104,3 +104,31 @@ curl -X POST localhost:8080/api/login -H "Content-Type: application/json" \
 
 - PR #11
 - `.github/workflows/server.yml`
+
+---
+
+## Week 13 — full flow, review queue and calendar
+
+**Done**
+
+- standard sign-in form with student number and password (hashed, #24)
+- teacher review queue with approve / reject and a reason (#25)
+- organiser page with the attendee table and cancel (#25)
+- "Add to calendar" .ics download for every sign-up (#26)
+- 404 page, screenshots in the README and the week 14 demo script (#27)
+
+**Working**
+
+The whole flow in one browser session: organiser posts, teacher approves, student scans the
+QR, signs up, downloads the calendar file, organiser sees the name in the attendee table.
+36 tests, CI green on every PR.
+
+**Next**
+
+- portfolio PDFs for weeks 10-13
+- slides and screen recording for the demo
+- final check on a phone screen width
+
+**Blockers**
+
+- none

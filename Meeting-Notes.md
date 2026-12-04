@@ -119,3 +119,10 @@ Present: Yufeng, Luyang.
 - Luyang fixed the reminder row in the traceability table after review.
 
 Next stand-up: Monday week 13.
+
+## 2026-12-04 — login form changed
+
+- Swapped the "pick an account" button list for a normal student number + password form.
+- Passwords are SHA-256 hashes in `users.csv`; every demo account uses `123456`.
+- Why: the button list looked like a debug menu. The brief only says a full identity
+  system is not expected, it does not stop us from having a password field.
